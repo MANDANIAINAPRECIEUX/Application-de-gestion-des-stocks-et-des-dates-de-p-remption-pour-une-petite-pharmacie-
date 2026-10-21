@@ -968,7 +968,7 @@
                             <th>Quantité</th>
                             <th>Date</th>
                             <th>Stock actuel</th>
-                            <th>Actions</th>
+                            <th id="actionsHeader">Actions</th>
                         </tr>
                     </thead>
 
@@ -1357,6 +1357,11 @@
     let allLots = [];
     let allMovements = [];
 
+    // 9 colonnes pour l'Administrateur, 8 pour l'Employé (sans Actions)
+    function getColumnCount() {
+        return currentUser?.role === 'ADMIN' ? 9 : 8;
+    }
+
 
     /* ============================================================
        UTILISATEUR
@@ -1390,13 +1395,23 @@
                 String(displayName).trim().charAt(0).toUpperCase() || 'U';
 
 
+            // Tous les utilisateurs connectés (Administrateur et Employé)
+            // peuvent enregistrer une entrée ou une sortie de stock.
+            document.getElementById('openAddModal')
+                .style.display = 'inline-block';
+
+
+            // Menu Utilisateurs : ADMIN uniquement
             if (currentUser.role === 'ADMIN') {
 
                 document.getElementById('usersMenu')
                     .classList.remove('hidden');
 
-                document.getElementById('openAddModal')
-                    .style.display = 'inline-block';
+            } else {
+
+                // Colonne Actions masquée pour l'Employé
+                document.getElementById('actionsHeader')
+                    .style.display = 'none';
 
             }
 
@@ -1608,7 +1623,7 @@
 
         tableBody.innerHTML = `
             <tr>
-                <td colspan="9"
+                <td colspan="${getColumnCount()}"
                     class="text-center py-8 text-gray-500">
                     Chargement des mouvements...
                 </td>
@@ -1662,7 +1677,7 @@
 
             tableBody.innerHTML = `
                 <tr>
-                    <td colspan="9"
+                    <td colspan="${getColumnCount()}"
                         class="text-center py-8 text-red-600">
                         ❌ Impossible de charger les mouvements.
                     </td>
@@ -1731,7 +1746,7 @@
 
             tableBody.innerHTML = `
                 <tr>
-                    <td colspan="9"
+                    <td colspan="${getColumnCount()}"
                         class="text-center py-10 text-gray-500">
 
                         <div class="text-4xl mb-3">📦</div>
@@ -1902,9 +1917,11 @@
                             </strong>
                         </td>
 
+                        ${canEdit ? `
                         <td>
                             ${actions}
                         </td>
+                        ` : ''}
 
                     </tr>
                 `;

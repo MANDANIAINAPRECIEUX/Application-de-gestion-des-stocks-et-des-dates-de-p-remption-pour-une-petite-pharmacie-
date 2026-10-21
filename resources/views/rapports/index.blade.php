@@ -247,6 +247,12 @@
             z-index: 2;
         }
 
+        /* Menu Utilisateurs masqué pour les non-admins
+           (prioritaire sur display:flex de .sidebar-link) */
+        .sidebar-link.hidden {
+            display: none !important;
+        }
+
         /* =====================================================
            ICÔNES SIDEBAR
            Desktop : cachées
@@ -878,34 +884,389 @@
            IMPRESSION
         ===================================================== */
 
+        .print-header,
+        .print-footer {
+            display: none;
+        }
+
+        /* =====================================================
+           FENETRE CHOIX ORIENTATION IMPRESSION
+        ===================================================== */
+
+        .print-modal {
+            position: fixed;
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 16px;
+
+            background: rgba(0, 0, 0, 0.55);
+
+            z-index: 3000;
+        }
+
+        .print-modal.show {
+            display: flex;
+        }
+
+        .print-modal-box {
+            width: 100%;
+            max-width: 440px;
+
+            background: white;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.25);
+
+            animation: messageIn 0.2s ease;
+        }
+
+        .print-modal-header {
+            padding: 16px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #237b08;
+
+            color: white;
+
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .print-modal-close {
+            width: 32px;
+            height: 32px;
+
+            border: none;
+
+            background: transparent;
+
+            color: white;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+            border-radius: 8px;
+        }
+
+        .print-modal-close:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .print-modal-body {
+            padding: 20px;
+        }
+
+        .print-modal-text {
+            margin: 0 0 16px;
+
+            color: #444;
+
+            font-size: 14px;
+        }
+
+        .orientation-options {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+        }
+
+        .orientation-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 18px 10px;
+
+            background: white;
+
+            border: 2px solid #dddddd;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            color: #333;
+
+            font-size: 14px;
+
+            transition: all 0.2s ease;
+        }
+
+        .orientation-option small {
+            color: #888;
+
+            font-size: 11px;
+        }
+
+        .orientation-option:hover {
+            border-color: #237b08;
+
+            background: #f0f7ee;
+
+            transform: translateY(-2px);
+        }
+
+        .orientation-icon {
+            display: block;
+
+            border: 2px solid #237b08;
+
+            border-radius: 4px;
+
+            background: #f0f7ee;
+        }
+
+        .orientation-icon.portrait {
+            width: 32px;
+            height: 44px;
+        }
+
+        .orientation-icon.landscape {
+            width: 44px;
+            height: 32px;
+        }
+
         @media print {
+
+            @page {
+                margin: 12mm 10mm 14mm 10mm;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
 
             .sidebar,
             .page-header,
+            .card-header,
             .header-actions,
             .filters,
+            .print-modal,
             #message {
                 display: none !important;
             }
 
+            body {
+                background: white;
+                font-size: 11px;
+            }
+
             .main-content {
                 margin-left: 0;
-
-                padding: 0;
+                padding: 0 0 10mm 0;
+                min-height: 0;
             }
+
+            /* ---------- EN-TETE IMPRESSION ---------- */
+
+            .print-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+
+                padding-bottom: 10px;
+                margin-bottom: 14px;
+
+                border-bottom: 3px solid #237b08;
+            }
+
+            .print-brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .print-logo {
+                width: 62px;
+                height: 62px;
+                object-fit: contain;
+            }
+
+            .print-pharmacy-name {
+                color: #237b08;
+                font-size: 24px;
+                font-weight: 800;
+                letter-spacing: 0.5px;
+                line-height: 1.1;
+            }
+
+            .print-pharmacy-subtitle {
+                margin-top: 3px;
+                color: #555;
+                font-size: 12px;
+            }
+
+            .print-meta {
+                text-align: right;
+            }
+
+            .print-report-title {
+                color: #222;
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            .print-date {
+                margin-top: 3px;
+                color: #555;
+                font-size: 11px;
+            }
+
+            /* ---------- STATISTIQUES ---------- */
+
+            .stats-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .stat-card {
+                padding: 8px 10px;
+                box-shadow: none;
+                border: 1px solid #ddd;
+                border-left: 4px solid #237b08;
+                border-radius: 8px;
+                break-inside: avoid;
+            }
+
+            .stat-label {
+                font-size: 10px;
+            }
+
+            .stat-value {
+                margin-top: 3px;
+                font-size: 18px;
+            }
+
+            .stat-description {
+                font-size: 9px;
+            }
+
+            /* ---------- TABLEAUX ---------- */
 
             .content-card {
                 box-shadow: none;
-
-                border: 1px solid #ddd;
+                border: none;
+                border-radius: 0;
+                overflow: visible;
+                margin-bottom: 0;
             }
 
-            body {
-                background: white;
+            .table-container {
+                overflow: visible;
             }
 
             table {
                 min-width: 0;
+                width: 100%;
+                table-layout: auto;
+                border: 1px solid #237b08;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            th {
+                padding: 7px 8px;
+                font-size: 10px;
+            }
+
+            td {
+                padding: 6px 8px;
+                font-size: 10px;
+                border-bottom: 1px solid #e5e5e5;
+            }
+
+            tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            tbody tr:nth-child(even) {
+                background: #f6f9f5;
+            }
+
+            tbody tr:hover {
+                background: inherit;
+            }
+
+            .badge {
+                padding: 3px 7px;
+                font-size: 9px;
+            }
+
+            /* ---------- MODE PORTRAIT ---------- */
+
+            body.print-portrait .print-logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            body.print-portrait .print-pharmacy-name {
+                font-size: 20px;
+            }
+
+            body.print-portrait .print-report-title {
+                font-size: 15px;
+            }
+
+            body.print-portrait .stat-value {
+                font-size: 15px;
+            }
+
+            body.print-portrait th {
+                padding: 6px 4px;
+                font-size: 8.5px;
+            }
+
+            body.print-portrait td {
+                padding: 5px 4px;
+                font-size: 8.5px;
+            }
+
+            body.print-portrait .badge {
+                padding: 2px 5px;
+                font-size: 8px;
+            }
+
+            /* ---------- PIED DE PAGE ---------- */
+
+            .print-footer {
+                display: block;
+
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+
+                padding-top: 4px;
+
+                text-align: center;
+
+                color: #777;
+                font-size: 9px;
+
+                border-top: 1px solid #ddd;
             }
         }
 
@@ -1419,6 +1780,54 @@
 
     <main class="main-content">
 
+        <!-- EN-TETE IMPRESSION (visible uniquement à l'impression) -->
+
+        <div class="print-header">
+
+            <div class="print-brand">
+
+                <img
+                    src="/images/pharma-logo.png"
+                    alt="Pharma Stock"
+                    class="print-logo">
+
+                <div>
+
+                    <div class="print-pharmacy-name">
+                        PHARMA STOCK
+                    </div>
+
+                    <div class="print-pharmacy-subtitle">
+                        Gestion de pharmacie
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="print-meta">
+
+                <div
+                    id="printReportTitle"
+                    class="print-report-title">
+                    État des stocks
+                </div>
+
+                <div
+                    id="printDate"
+                    class="print-date">
+                </div>
+
+                <div
+                    id="printUser"
+                    class="print-date">
+                </div>
+
+            </div>
+
+        </div>
+
+
         <!-- HEADER -->
 
         <div class="page-header">
@@ -1782,6 +2191,75 @@
          MESSAGE
     ====================================================== -->
 
+    <!-- CHOIX ORIENTATION IMPRESSION -->
+
+    <div id="printModal" class="print-modal">
+
+        <div class="print-modal-box">
+
+            <div class="print-modal-header">
+
+                <span>Imprimer le rapport</span>
+
+                <button
+                    type="button"
+                    id="printModalClose"
+                    class="print-modal-close">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="print-modal-body">
+
+                <p class="print-modal-text">
+                    Choisissez l'orientation de la page :
+                </p>
+
+                <div class="orientation-options">
+
+                    <button
+                        type="button"
+                        class="orientation-option"
+                        data-orientation="portrait">
+
+                        <span class="orientation-icon portrait"></span>
+
+                        <strong>Portrait</strong>
+
+                        <small>Vertical</small>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="orientation-option"
+                        data-orientation="landscape">
+
+                        <span class="orientation-icon landscape"></span>
+
+                        <strong>Paysage</strong>
+
+                        <small>Horizontal</small>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PIED DE PAGE IMPRESSION -->
+
+    <div class="print-footer">
+        Pharma Stock — Gestion de pharmacie
+    </div>
+
+
     <div id="message">
 
         <div
@@ -1860,18 +2338,28 @@
             currentUser.type ||
             'Employé';
 
+        // Texte affiché pour le rôle (ADMIN => Administrateur, USER => Employé)
+        const userRoleDisplay =
+            String(userRole).toUpperCase() === 'ADMIN'
+                ? 'Administrateur'
+                : (
+                    String(userRole).toUpperCase() === 'USER'
+                        ? 'Employé'
+                        : userRole
+                );
+
 
         document.getElementById('sidebarUserName').textContent =
             userName;
 
         document.getElementById('sidebarUserRole').textContent =
-            userRole;
+            userRoleDisplay;
 
         document.getElementById('headerUserName').textContent =
             userName;
 
         document.getElementById('headerUserRole').textContent =
-            userRole;
+            userRoleDisplay;
 
 
         document.getElementById('headerUserAvatar').textContent =
@@ -3101,13 +3589,156 @@
            IMPRESSION
         ===================================================== */
 
+        function preparePrintHeader() {
+
+            const type =
+                document.getElementById('reportType').value;
+
+            const titles = {
+                STOCK: 'État des stocks',
+                PEREMPTION: 'Rapport des péremptions',
+                MOUVEMENTS: 'Rapport des mouvements'
+            };
+
+            const now = new Date();
+
+            document.getElementById('printReportTitle').textContent =
+                titles[type] || 'Rapport';
+
+            document.getElementById('printDate').textContent =
+                'Imprimé le ' +
+                now.toLocaleDateString('fr-FR') +
+                ' à ' +
+                now.toLocaleTimeString(
+                    'fr-FR',
+                    { hour: '2-digit', minute: '2-digit' }
+                );
+
+            document.getElementById('printUser').textContent =
+                'Par : ' + userName + ' (' + userRoleDisplay + ')';
+
+        }
+
+
+        window.addEventListener(
+            'beforeprint',
+            preparePrintHeader
+        );
+
+
+        /* ORIENTATION D'IMPRESSION (portrait / paysage) */
+
+        function setPrintOrientation(orientation) {
+
+            let style =
+                document.getElementById('printOrientationStyle');
+
+            if (!style) {
+
+                style = document.createElement('style');
+
+                style.id = 'printOrientationStyle';
+
+                document.head.appendChild(style);
+
+            }
+
+            style.textContent =
+                '@page { size: A4 ' + orientation + '; }';
+
+            document.body.classList.remove(
+                'print-portrait',
+                'print-landscape'
+            );
+
+            document.body.classList.add(
+                'print-' + orientation
+            );
+
+        }
+
+
+        // Par défaut : paysage (aussi pour Ctrl+P)
+        setPrintOrientation('landscape');
+
+
+        function openPrintModal() {
+
+            document
+                .getElementById('printModal')
+                .classList
+                .add('show');
+
+        }
+
+
+        function closePrintModal() {
+
+            document
+                .getElementById('printModal')
+                .classList
+                .remove('show');
+
+        }
+
+
+        document
+            .getElementById('printModalClose')
+            .addEventListener(
+                'click',
+                closePrintModal
+            );
+
+
+        document
+            .getElementById('printModal')
+            .addEventListener(
+                'click',
+                function (event) {
+
+                    if (event.target === this) {
+
+                        closePrintModal();
+
+                    }
+
+                }
+            );
+
+
+        document
+            .querySelectorAll('.orientation-option')
+            .forEach(function (button) {
+
+                button.addEventListener(
+                    'click',
+                    function () {
+
+                        setPrintOrientation(
+                            this.dataset.orientation
+                        );
+
+                        closePrintModal();
+
+                        setTimeout(function () {
+
+                            window.print();
+
+                        }, 150);
+
+                    }
+                );
+
+            });
+
+
         document
             .getElementById('printButton')
             .addEventListener(
                 'click',
                 function () {
 
-                    window.print();
+                    openPrintModal();
 
                 }
             );

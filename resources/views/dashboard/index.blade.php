@@ -557,55 +557,9 @@
 
         .ai-header-button {
 
-            display: flex;
-
-            align-items: center;
-
-            gap: 7px;
-
-            padding: 8px 13px;
-
-            border: 1px solid
-                rgba(255,255,255,0.45);
-
-            border-radius: 11px;
-
-            background:
-                rgba(255,255,255,0.15);
-
-            color: white;
-
-            cursor: pointer;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            transition: all .25s ease;
-
-            box-shadow:
-                0 2px 8px rgba(0,0,0,0.10);
-        }
-
-        .ai-header-button:hover {
-
-            background: white;
-
-            color: #237b08;
-
-            transform:
-                translateY(-2px);
-
-            box-shadow:
-                0 5px 12px rgba(0,0,0,0.18);
-        }
-
-        .ai-header-icon {
-
-            width: 27px;
-            height: 27px;
-
-            border-radius: 8px;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
 
             display: flex;
 
@@ -613,18 +567,30 @@
 
             justify-content: center;
 
+            padding: 0;
+
+            border: none;
+
+            border-radius: 50%;
+
             background: white;
 
             color: #237b08;
 
+            cursor: pointer;
+
             font-size: 16px;
+
+            font-weight: 700;
+
+            transition: all .25s ease;
         }
 
-        .ai-header-button:hover .ai-header-icon {
+        .ai-header-button:hover {
 
-            background: #237b08;
+            background: white;
 
-            color: white;
+            color: #237b08;
         }
 
 
@@ -1534,7 +1500,10 @@
 
             .ai-header-button {
 
-                padding: 8px;
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                padding: 0;
             }
         }
 
@@ -1887,16 +1856,9 @@
                     type="button"
                     class="ai-header-button"
                     title="Ouvrir l'assistant IA"
+                    aria-label="Ouvrir l'assistant IA"
                 >
-
-                    <div class="ai-header-icon">
-                        🤖
-                    </div>
-
-                    <span class="ai-button-text">
-                        IA
-                    </span>
-
+                    IA
                 </button>
 
 
@@ -4249,7 +4211,7 @@
             );
 
 
-        document
+        /*document
             .getElementById('alertsModal')
             .addEventListener(
                 'click',
@@ -4271,7 +4233,7 @@
                     }
 
                 }
-            );
+            );*/
 
 
         /* =========================================================
@@ -4343,7 +4305,7 @@
            FERMER IA EN CLIQUANT A L'EXTERIEUR
         ========================================================= */
 
-        document
+        /*document
             .getElementById('aiModal')
             .addEventListener(
                 'click',
@@ -4365,7 +4327,7 @@
                     }
 
                 }
-            );
+            ); */
 
 
         /* =========================================================

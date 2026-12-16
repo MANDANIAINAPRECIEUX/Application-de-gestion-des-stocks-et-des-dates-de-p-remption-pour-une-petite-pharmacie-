@@ -1,0 +1,97 @@
+/* =====================================================
+   PAGE MOUVEMENTS DE STOCK
+   (sidebar, header, boutons, cartes, modals, responsive...
+    sont déjà dans public/css/layout.css)
+===================================================== */
+
+/* ---------- TABLE : 9 COLONNES ---------- */
+
+.movements-table {
+    min-width: 1100px;
+    table-layout: fixed;
+}
+
+.movements-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.movements-table th:nth-child(1), .movements-table td:nth-child(1) { width: 6%; }
+.movements-table th:nth-child(2), .movements-table td:nth-child(2) { width: 13%; }
+.movements-table th:nth-child(3), .movements-table td:nth-child(3) { width: 13%; }
+.movements-table th:nth-child(4), .movements-table td:nth-child(4) { width: 12%; }
+.movements-table th:nth-child(5), .movements-table td:nth-child(5) { width: 10%; }
+.movements-table th:nth-child(6), .movements-table td:nth-child(6) { width: 9%; }
+.movements-table th:nth-child(7), .movements-table td:nth-child(7) { width: 11%; }
+.movements-table th:nth-child(8), .movements-table td:nth-child(8) { width: 8%; }
+.movements-table th:nth-child(9), .movements-table td:nth-child(9) { width: 18%; }
+
+/* Boutons Modifier / Supprimer toujours côte à côte */
+.actions-cell {
+    white-space: nowrap;
+}
+
+/* ---------- BADGES ENTREE / SORTIE ---------- */
+
+.movement-badge {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.movement-entry {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.movement-exit {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ---------- MESSAGE (au-dessus du tableau) ---------- */
+
+#messageContainer:empty {
+    display: none;
+}
+
+#messageContainer {
+    margin-bottom: 15px;
+}
+
+/* ---------- POPUP SUPPRESSION ---------- */
+
+.delete-modal-body .delete-warning {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-danger:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-green:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

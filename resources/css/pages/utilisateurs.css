@@ -1,0 +1,111 @@
+/* =====================================================
+   PAGE UTILISATEURS
+   (sidebar, header, boutons, cartes, modals, responsive...
+    sont déjà dans public/css/layout.css)
+===================================================== */
+
+/* ---------- COMPTEURS : 3 CARTES ---------- */
+
+.stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- TABLE : 6 COLONNES ---------- */
+
+.users-table {
+    min-width: 850px;
+    table-layout: fixed;
+}
+
+.users-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.users-table th:nth-child(1), .users-table td:nth-child(1) { width: 8%; }
+.users-table th:nth-child(2), .users-table td:nth-child(2) { width: 20%; }
+.users-table th:nth-child(3), .users-table td:nth-child(3) { width: 26%; }
+.users-table th:nth-child(4), .users-table td:nth-child(4) { width: 16%; }
+.users-table th:nth-child(5), .users-table td:nth-child(5) { width: 14%; }
+.users-table th:nth-child(6), .users-table td:nth-child(6) { width: 16%; }
+
+/* ---------- ACTIONS ---------- */
+
+.actions-cell {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.actions-cell .delete-button {
+    margin-left: 0;
+}
+
+/* ---------- CARTE : outils de recherche ---------- */
+
+.card-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+    .card-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ---------- MESSAGE (au-dessus du tableau) ---------- */
+
+#messageContainer:empty {
+    display: none;
+}
+
+#messageContainer {
+    margin-bottom: 15px;
+}
+
+/* ---------- FORMULAIRES / BOUTONS ---------- */
+
+.form-hint {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #777;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.btn-danger:disabled,
+.btn-green:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.delete-modal-body .delete-warning {
+    margin-top: 0;
+    margin-bottom: 15px;
+}

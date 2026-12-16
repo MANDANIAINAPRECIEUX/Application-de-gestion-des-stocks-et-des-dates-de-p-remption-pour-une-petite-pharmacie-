@@ -1,0 +1,189 @@
+/* Mode sombre : surcharge des styles propres à chaque page.
+   Sélecteurs volontairement plus spécifiques que ceux des pages. */
+
+/* Couleur de fond seulement : l'image est gérée par layout.css (body::before) */
+html[data-theme="dark"] body { background-color: var(--bg); color: var(--text); }
+
+html[data-theme="dark"] body .content-card,
+html[data-theme="dark"] body .stat-card,
+html[data-theme="dark"] body .modal-content,
+html[data-theme="dark"] body .delete-modal-content,
+html[data-theme="dark"] body .delete-modal-body,
+html[data-theme="dark"] body .print-modal-box,
+html[data-theme="dark"] body .message,
+html[data-theme="dark"] body #message,
+html[data-theme="dark"] body .orientation-option,
+html[data-theme="dark"] body .btn-cancel,
+html[data-theme="dark"] body .btn-secondary { background: var(--surface); }
+
+html[data-theme="dark"] body .search-box,
+html[data-theme="dark"] body select.search-box,
+html[data-theme="dark"] body .filter-select,
+html[data-theme="dark"] body .form-input,
+html[data-theme="dark"] body .ai-question-input { background: var(--surface); color: var(--text-strong); border-color: var(--input-border); }
+
+html[data-theme="dark"] body .search-box::placeholder,
+html[data-theme="dark"] body .form-input::placeholder { color: var(--muted); }
+
+html[data-theme="dark"] body .filters { background: var(--surface-soft); border-color: var(--border); }
+
+html[data-theme="dark"] body .card-header,
+html[data-theme="dark"] body .modal-footer { border-color: var(--border); }
+
+html[data-theme="dark"] body .card-title,
+html[data-theme="dark"] body .card-header strong,
+html[data-theme="dark"] body .form-label,
+html[data-theme="dark"] body .print-modal-text { color: var(--text-strong); }
+
+html[data-theme="dark"] body .card-subtitle,
+html[data-theme="dark"] body .stat-label,
+html[data-theme="dark"] body .stat-description,
+html[data-theme="dark"] body .form-hint,
+html[data-theme="dark"] body .empty-state { color: var(--muted); }
+
+html[data-theme="dark"] body td,
+html[data-theme="dark"] body .supplier-table td,
+html[data-theme="dark"] body #movementsContainer td { color: var(--text); border-bottom-color: var(--border); border-right-color: var(--border); }
+
+html[data-theme="dark"] body tbody tr:hover,
+html[data-theme="dark"] body .supplier-table tbody tr:hover,
+html[data-theme="dark"] body #movementsContainer tbody tr:hover { background: var(--row-hover); }
+
+html[data-theme="dark"] body .btn-cancel { color: var(--text); border-color: var(--input-border); }
+
+html[data-theme="dark"] body .btn-cancel:hover,
+html[data-theme="dark"] body .btn-secondary:hover,
+html[data-theme="dark"] body .orientation-option:hover { background: var(--surface-soft); }
+
+html[data-theme="dark"] body .btn-secondary { color: #86efac; border-color: #2f9e0d; }
+
+html[data-theme="dark"] body .orientation-option { border-color: var(--input-border); color: var(--text-strong); }
+
+html[data-theme="dark"] body .orientation-icon { background: var(--surface-soft); }
+
+html[data-theme="dark"] body .stock-normal,
+html[data-theme="dark"] body .movement-entry,
+html[data-theme="dark"] body .badge-green { background: rgba(34,197,94,.18); color: #86efac; }
+
+html[data-theme="dark"] body .stock-faible,
+html[data-theme="dark"] body .movement-exit,
+html[data-theme="dark"] body .badge-red { background: rgba(239,68,68,.18); color: #fca5a5; }
+
+html[data-theme="dark"] body .badge-orange { background: rgba(249,115,22,.18); color: #fdba74; }
+
+html[data-theme="dark"] body .badge-gray { background: var(--surface-soft); color: var(--muted); }
+
+html[data-theme="dark"] body .delete-warning { background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.35); color: #fca5a5; }
+
+html[data-theme="dark"] body .message.success,
+html[data-theme="dark"] body #message.success { color: #86efac; border-color: rgba(34,197,94,.4); }
+
+html[data-theme="dark"] body .message.error,
+html[data-theme="dark"] body .message.delete,
+html[data-theme="dark"] body #message.error,
+html[data-theme="dark"] body #message.delete { color: #fca5a5; border-color: rgba(239,68,68,.4); }
+
+html[data-theme="dark"] body .bg-gray-100 { background-color: var(--surface-soft) !important; }
+
+html[data-theme="dark"] body .text-blue-700,
+html[data-theme="dark"] body .text-blue-600 { color: #93c5fd !important; }
+
+html[data-theme="dark"] body [style*="color:#333"],
+html[data-theme="dark"] body [style*="color:#222"],
+html[data-theme="dark"] body [style*="color:#444"] { color: var(--text-strong) !important; }
+
+
+/* =====================================================
+   RELIEF : cartes légèrement translucides (le fond se devine)
+===================================================== */
+
+html[data-theme="dark"] body .content-card {
+    background: rgba(30, 34, 32, 0.84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* stat-card : on garde la bordure gauche colorée */
+html[data-theme="dark"] body .stat-card {
+    background: rgba(30, 34, 32, 0.84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Vert plus sobre en sombre */
+html[data-theme="dark"] body .page-header,
+html[data-theme="dark"] body thead,
+html[data-theme="dark"] body .modal-header,
+html[data-theme="dark"] body .settings-header { background: #1b4d0f; }
+
+html[data-theme="dark"] body .btn-green,
+html[data-theme="dark"] body .edit-button { background: #2f9e0d; }
+
+html[data-theme="dark"] body .btn-green:hover,
+html[data-theme="dark"] body .edit-button:hover { background: #3bb514; }
+
+/* =====================================================
+   TEXTES ROUGES / JAUNES / VERTS : versions claires lisibles
+===================================================== */
+
+html[data-theme="dark"] body .text-red-400,
+html[data-theme="dark"] body .text-red-500,
+html[data-theme="dark"] body .text-red-600,
+html[data-theme="dark"] body .text-red-700,
+html[data-theme="dark"] body .text-red-800,
+html[data-theme="dark"] body .text-red-900,
+html[data-theme="dark"] body [style*="color:#dc2626"],
+html[data-theme="dark"] body [style*="color: #dc2626"],
+html[data-theme="dark"] body [style*="color:#b91c1c"],
+html[data-theme="dark"] body [style*="color: #b91c1c"],
+html[data-theme="dark"] body [style*="color:#991b1b"],
+html[data-theme="dark"] body [style*="color: #991b1b"],
+html[data-theme="dark"] body [style*="color:red"],
+html[data-theme="dark"] body [style*="color: red"] { color: #fca5a5 !important; }
+
+html[data-theme="dark"] body .text-yellow-500,
+html[data-theme="dark"] body .text-yellow-600,
+html[data-theme="dark"] body .text-yellow-700,
+html[data-theme="dark"] body .text-yellow-800,
+html[data-theme="dark"] body .text-amber-500,
+html[data-theme="dark"] body .text-amber-600,
+html[data-theme="dark"] body .text-amber-700,
+html[data-theme="dark"] body .text-amber-800,
+html[data-theme="dark"] body [style*="color:#92400e"],
+html[data-theme="dark"] body [style*="color: #92400e"],
+html[data-theme="dark"] body [style*="color:#b45309"],
+html[data-theme="dark"] body [style*="color: #b45309"] { color: #fcd34d !important; }
+
+html[data-theme="dark"] body .text-orange-500,
+html[data-theme="dark"] body .text-orange-600,
+html[data-theme="dark"] body .text-orange-700,
+html[data-theme="dark"] body .text-orange-800 { color: #fdba74 !important; }
+
+html[data-theme="dark"] body .text-green-500,
+html[data-theme="dark"] body .text-green-600,
+html[data-theme="dark"] body .text-green-700,
+html[data-theme="dark"] body .text-green-800,
+html[data-theme="dark"] body [style*="color:#237b08"],
+html[data-theme="dark"] body [style*="color: #237b08"] { color: #4ade80 !important; }
+
+/* Cartes d'alerte teintées : fonds à faible opacité + bordure fine */
+html[data-theme="dark"] body .bg-red-50    { background-color: rgba(239, 68, 68, 0.12) !important; border-color: rgba(239, 68, 68, 0.35) !important; }
+html[data-theme="dark"] body .bg-yellow-50,
+html[data-theme="dark"] body .bg-amber-50  { background-color: rgba(234, 179, 8, 0.12) !important; border-color: rgba(234, 179, 8, 0.35) !important; }
+html[data-theme="dark"] body .bg-orange-50 { background-color: rgba(249, 115, 22, 0.12) !important; border-color: rgba(249, 115, 22, 0.35) !important; }
+html[data-theme="dark"] body .bg-green-50  { background-color: rgba(34, 197, 94, 0.12) !important; border-color: rgba(34, 197, 94, 0.35) !important; }
+
+/* Types de mouvements dans les tableaux */
+html[data-theme="dark"] body .movement-exit  { color: #fca5a5; }
+html[data-theme="dark"] body .movement-entry { color: #86efac; }
+
+
+/* Ne jamais imprimer en sombre */
+@media print {
+    html[data-theme="dark"] body { background-color: #fff !important; color: #000 !important; }
+    body::before { display: none !important; }
+}

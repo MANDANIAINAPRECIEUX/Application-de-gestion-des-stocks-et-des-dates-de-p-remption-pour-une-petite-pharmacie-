@@ -1,0 +1,39 @@
+/* =====================================================
+   PAGE LOTS
+   (sidebar, header, boutons, cartes, modals, messages,
+    responsive... sont déjà dans public/css/layout.css)
+===================================================== */
+
+.lots-table {
+    min-width: 850px;
+    table-layout: fixed;
+}
+
+.lots-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.lots-table th:nth-child(1),
+.lots-table td:nth-child(1) { width: 7%; }
+
+.lots-table th:nth-child(2),
+.lots-table td:nth-child(2) { width: 18%; }
+
+.lots-table th:nth-child(3),
+.lots-table td:nth-child(3) { width: 17%; }
+
+.lots-table th:nth-child(4),
+.lots-table td:nth-child(4) { width: 18%; }
+
+.lots-table th:nth-child(5),
+.lots-table td:nth-child(5) { width: 10%; }
+
+.lots-table th:nth-child(6),
+.lots-table td:nth-child(6) { width: 14%; }
+
+.lots-table th:nth-child(7),
+.lots-table td:nth-child(7) { width: 10%; }
+
+.lots-table th:nth-child(8),
+.lots-table td:nth-child(8) { width: 16%; }

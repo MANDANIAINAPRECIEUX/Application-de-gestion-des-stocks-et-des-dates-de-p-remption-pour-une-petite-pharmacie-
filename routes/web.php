@@ -1,9 +1,21 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+
+
+Route::post('/language', function (Request $request) {
+    $validated = $request->validate([
+        'locale' => 'required|in:fr,en',
+    ]);
+
+    session(['locale' => $validated['locale']]);
+
+    return redirect()->back();
+})->name('language.switch');
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/login');
 });
 
 Route::get('/login', function () {
@@ -16,14 +28,6 @@ Route::get('/dashboard', function () {
 
 Route::get('/produits', function () {
     return view('produits.index');
-});
-
-Route::get('/produits/create', function () {
-    return view('produits.create');
-});
-
-Route::get('/produits/{id}/edit', function ($id) {
-    return view('produits.edit', ['id' => $id]);
 });
 
 Route::get('/lots', function () {
@@ -49,3 +53,7 @@ Route::get('/rapports', function () {
 Route::get('/previsions-ruptures', function () {
     return view('previsions.index');
 });
+
+Route::view('/mot-de-passe-oublie', 'mot-de-passe');
+
+Route::view('/reinitialiser-mot-de-passe', 'mot-de-passe');

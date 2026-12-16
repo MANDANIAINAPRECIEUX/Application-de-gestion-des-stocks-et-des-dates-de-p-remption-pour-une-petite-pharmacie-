@@ -135,6 +135,8 @@ class UserController extends Controller
         |--------------------------------------------------------------------------
         */
 
+        $passwordChanged = false;
+
         if (
             array_key_exists('password', $validated)
             && !empty($validated['password'])
@@ -142,6 +144,8 @@ class UserController extends Controller
             $user->password = Hash::make(
                 $validated['password']
             );
+
+            $passwordChanged = true;
         }
 
 
@@ -157,6 +161,20 @@ class UserController extends Controller
 
 
         $user->save();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Après un changement de mot de passe par l'admin, les anciennes
+        | sessions de l'utilisateur sont fermées
+        | (sauf si l'admin modifie son propre compte).
+        |--------------------------------------------------------------------------
+        */
+
+        if ($passwordChanged && $request->user()->id !== $user->id) {
+            $user->tokens()->delete();
+        }
+
 
         return response()->json([
             'message' => 'Utilisateur modifié avec succès',

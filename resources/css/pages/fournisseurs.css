@@ -1,0 +1,79 @@
+/* =====================================================
+   PAGE FOURNISSEURS
+   (sidebar, header, boutons, cartes, modals, responsive...
+    sont déjà dans public/css/layout.css)
+===================================================== */
+
+/* ---------- TABLE ---------- */
+
+.supplier-table {
+    min-width: 850px;
+    table-layout: fixed;
+}
+
+.supplier-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.supplier-table th:nth-child(1),
+.supplier-table td:nth-child(1) { width: 8%; }
+
+.supplier-table th:nth-child(2),
+.supplier-table td:nth-child(2) { width: 25%; }
+
+.supplier-table th:nth-child(3),
+.supplier-table td:nth-child(3) { width: 25%; }
+
+.supplier-table th:nth-child(4),
+.supplier-table td:nth-child(4) { width: 27%; }
+
+.supplier-table th:nth-child(5),
+.supplier-table td:nth-child(5) { width: 15%; }
+
+/* ---------- MESSAGE (popup en haut à droite) ---------- */
+
+#message {
+    position: fixed;
+    right: 25px;
+    top: 25px;
+    min-width: 280px;
+    max-width: 400px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    color: #237b08;
+    background: white;
+    border: 1px solid #bbf7d0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    z-index: 5000;
+    display: none;
+    animation: messageIn 0.25s ease;
+    font-size: 14px;
+    font-weight: 600;
+    align-items: center;
+    gap: 10px;
+}
+
+#message.show {
+    display: flex;
+}
+
+#message.success {
+    color: #237b08;
+    border-color: #bbf7d0;
+}
+
+#message.error,
+#message.delete {
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+@media (max-width: 700px) {
+    #message {
+        left: 15px;
+        right: 15px;
+        min-width: auto;
+        max-width: none;
+    }
+}

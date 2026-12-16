@@ -1,0 +1,92 @@
+/* =====================================================
+   PAGE ALERTES
+   (sidebar, header, boutons, cartes, modals, responsive...
+    sont déjà dans public/css/layout.css)
+===================================================== */
+
+/* ---------- COMPTEURS : 3 CARTES ---------- */
+
+.stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.stat-card.warn   { border-left-color: #facc15; }
+.stat-card.soon   { border-left-color: #fb923c; }
+.stat-card.danger { border-left-color: #ef4444; }
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- OUTILS DE LA CARTE ---------- */
+
+.card-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+select.search-box {
+    width: 210px;
+}
+
+@media (max-width: 700px) {
+    .card-tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    select.search-box {
+        width: 100%;
+    }
+}
+
+/* ---------- TABLE : 7 COLONNES ---------- */
+
+.alerts-table {
+    min-width: 1000px;
+    table-layout: fixed;
+}
+
+.alerts-table td {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.alerts-table th:nth-child(1), .alerts-table td:nth-child(1) { width: 13%; }
+.alerts-table th:nth-child(2), .alerts-table td:nth-child(2) { width: 13%; }
+.alerts-table th:nth-child(3), .alerts-table td:nth-child(3) { width: 16%; }
+.alerts-table th:nth-child(4), .alerts-table td:nth-child(4) { width: 15%; }
+.alerts-table th:nth-child(5), .alerts-table td:nth-child(5) { width: 13%; }
+.alerts-table th:nth-child(6), .alerts-table td:nth-child(6) { width: 18%; }
+.alerts-table th:nth-child(7), .alerts-table td:nth-child(7) { width: 12%; }
+
+/* ---------- BOUTON DETAILS ---------- */
+
+.details-button {
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    background: #237b08;
+    color: white;
+}
+
+.details-button:hover {
+    background: #1c6507;
+}
+
+/* ---------- MESSAGE (au-dessus du tableau) ---------- */
+
+#messageContainer:empty {
+    display: none;
+}
+
+#messageContainer {
+    margin-bottom: 15px;
+}

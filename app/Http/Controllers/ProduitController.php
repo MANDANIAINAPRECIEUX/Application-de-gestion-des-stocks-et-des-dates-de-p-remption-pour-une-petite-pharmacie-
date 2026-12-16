@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Produit;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ProduitController extends Controller
 {
@@ -32,12 +33,24 @@ class ProduitController extends Controller
      */
     public function store(Request $request)
     {
+        // Retire les espaces inutiles avant de comparer les noms
+        $request->merge([
+            'nom' => trim((string) $request->input('nom')),
+        ]);
+
         $validated = $request->validate([
-            'nom' => 'required|string|max:255',
+            'nom' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('produits', 'nom'),
+            ],
             'categorie' => 'required|string|max:255',
             'unite' => 'required|string|max:100',
             'prix' => 'required|numeric|min:0',
             'seuil_minimal' => 'required|integer|min:0',
+        ], [
+            'nom.unique' => 'Un produit avec ce nom existe déjà.',
         ]);
 
         $produit = Produit::create($validated);
@@ -55,12 +68,24 @@ class ProduitController extends Controller
     {
         $produit = Produit::findOrFail($id);
 
+        $request->merge([
+            'nom' => trim((string) $request->input('nom')),
+        ]);
+
         $validated = $request->validate([
-            'nom' => 'required|string|max:255',
+            'nom' => [
+                'required',
+                'string',
+                'max:255',
+                // Ignore le produit en cours de modification
+                Rule::unique('produits', 'nom')->ignore($produit->id),
+            ],
             'categorie' => 'required|string|max:255',
             'unite' => 'required|string|max:100',
             'prix' => 'required|numeric|min:0',
             'seuil_minimal' => 'required|integer|min:0',
+        ], [
+            'nom.unique' => 'Un produit avec ce nom existe déjà.',
         ]);
 
         $produit->update($validated);

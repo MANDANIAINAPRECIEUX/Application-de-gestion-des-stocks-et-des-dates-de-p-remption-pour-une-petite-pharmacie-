@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LotController;
 use App\Http\Controllers\AiAssistantController;
+use App\Http\Controllers\PasswordResetController;
 
 /*
 |--------------------------------------------------------------------------
@@ -218,6 +219,18 @@ Route::post('/auth/login', [
     'login'
 ]);
 
+// Mot de passe oublié (public, limité à 5 essais par minute)
+Route::post('/auth/forgot-password', [
+    PasswordResetController::class,
+    'forgot'
+])->middleware('throttle:5,1');
+
+// Nouveau mot de passe avec le lien reçu par e-mail
+Route::post('/auth/reset-password', [
+    PasswordResetController::class,
+    'reset'
+])->middleware('throttle:5,1');
+
 // Routes nécessitant une authentification
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -278,6 +291,7 @@ Route::middleware(['auth:sanctum', 'role:ADMIN'])->group(function () {
         'destroy'
     ]);
 });
+
 
 /*
 |--------------------------------------------------------------------------
